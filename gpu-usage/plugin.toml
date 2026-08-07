@@ -1,0 +1,129 @@
+id = "noosxe/gpu-usage"
+name = "GPU Usage"
+version = "0.1.0"
+plugin_api = 9
+author = "noosxe"
+license = "MIT"
+icon = "cpu"
+description = "GPU VRAM usage as a bar label with a hover tooltip of per-process VRAM (nvtop-style), via nvidia-smi."
+tags = ["bar", "service", "system", "hardware", "monitoring", "utility"]
+dependencies = ["nvidia-smi"]
+
+# ── plugin-level settings (shared by service + widget), edited in Settings → Plugins ──
+[[setting]]
+key = "refresh_seconds"
+type = "int"
+label_key = "settings.refresh_seconds.label"
+description_key = "settings.refresh_seconds.description"
+default = 3
+min = 1
+max = 60
+
+[[setting]]
+key = "gpu_index"
+type = "int"
+label_key = "settings.gpu_index.label"
+description_key = "settings.gpu_index.description"
+default = 0
+min = 0
+
+# ── bar widget ──
+[[widget]]
+id = "gpu"
+entry = "widget.luau"
+
+  [[widget.setting]]
+  key = "unit"
+  type = "select"
+  label_key = "settings.unit.label"
+  description_key = "settings.unit.description"
+  default = "gb"
+  options = [
+    { value = "gb", label_key = "settings.unit.options.gb" },
+    { value = "mib", label_key = "settings.unit.options.mib" },
+    { value = "pct", label_key = "settings.unit.options.pct" },
+  ]
+
+  [[widget.setting]]
+  key = "decimals"
+  type = "int"
+  label_key = "settings.decimals.label"
+  description_key = "settings.decimals.description"
+  default = 1
+  min = 0
+  max = 2
+
+  [[widget.setting]]
+  key = "show_total"
+  type = "bool"
+  label_key = "settings.show_total.label"
+  description_key = "settings.show_total.description"
+  default = true
+
+  [[widget.setting]]
+  key = "show_glyph"
+  type = "bool"
+  label_key = "settings.show_glyph.label"
+  description_key = "settings.show_glyph.description"
+  default = true
+
+  [[widget.setting]]
+  key = "glyph"
+  type = "glyph"
+  label_key = "settings.glyph.label"
+  description_key = "settings.glyph.description"
+  default = "cpu"
+
+  [[widget.setting]]
+  key = "tooltip_top_n"
+  type = "int"
+  label_key = "settings.tooltip_top_n.label"
+  description_key = "settings.tooltip_top_n.description"
+  default = 8
+  min = 1
+  max = 30
+  advanced = true
+
+  [[widget.setting]]
+  key = "show_overhead_row"
+  type = "bool"
+  label_key = "settings.show_overhead_row.label"
+  description_key = "settings.show_overhead_row.description"
+  default = true
+  advanced = true
+
+  [[widget.setting]]
+  key = "show_util_in_tooltip"
+  type = "bool"
+  label_key = "settings.show_util_in_tooltip.label"
+  description_key = "settings.show_util_in_tooltip.description"
+  default = true
+  advanced = true
+
+  [[widget.setting]]
+  key = "threshold_warning"
+  type = "int"
+  label_key = "settings.threshold_warning.label"
+  description_key = "settings.threshold_warning.description"
+  default = 70
+  min = 0
+  max = 100
+  advanced = true
+
+  [[widget.setting]]
+  key = "threshold_critical"
+  type = "int"
+  label_key = "settings.threshold_critical.label"
+  description_key = "settings.threshold_critical.description"
+  default = 90
+  min = 0
+  max = 100
+  advanced = true
+
+# ── background collector ──
+[[service]]
+id = "collector"
+entry = "service.luau"
+
+# NOTE: a [[panel]] entry is intentionally absent in v1 (no click UI).
+# See docs/DESIGN.md §13 for the future design; the state schema (§7) already supports it.

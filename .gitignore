@@ -1,0 +1,18 @@
+# Vendored type definitions for the Noctalia plugin API.
+# Single source of truth for the API; re-fetch when the API changes:
+#   curl -O https://raw.githubusercontent.com/noctalia-dev/official-plugins/main/noctalia.d.luau
+noctalia.d.luau
+
+# Nix
+/result
+
+# Direnv
+.direnv/
+
+# Transient tool artifacts
+.tmp-*
+
+# OS / editor cruft
+.DS_Store
+*~
+*.swp
